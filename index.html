@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovation Climate Simulator</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 100%; max-width: 600px; }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 30px; }
+        .slider-group { margin-bottom: 25px; }
+        label { font-weight: bold; color: #34495e; display: flex; justify-content: space-between; margin-bottom: 8px; }
+        input[type=range] { width: 100%; cursor: pointer; }
+        .output-group { margin-top: 40px; padding: 20px; background: #ecf0f1; border-radius: 8px; text-align: center; }
+        .output-group h3 { margin: 0 0 15px 0; color: #2c3e50; }
+        .progress-bar-container { width: 100%; background-color: #bdc3c7; border-radius: 8px; overflow: hidden; height: 30px; }
+        .progress-bar { height: 100%; background-color: #27ae60; transition: width 0.3s ease; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+        .insight { font-size: 0.9em; color: #7f8c8d; text-align: center; margin-top: 20px; font-style: italic; }
+    </style>
+</head>
+<body>
+ 
+<div class="container">
+    <h2>Innovation Climate Simulator</h2>
+    
+    <div class="slider-group">
+        <label>Psychological Safety (PSS) <span id="pssVal">38</span></label>
+        <input type="range" id="pss" min="22" max="45" value="38" oninput="calculate()">
+    </div>
+ 
+    <div class="slider-group">
+        <label>Organizational Structure (OSS) <span id="ossVal">52</span></label>
+        <input type="range" id="oss" min="25" max="75" value="52" oninput="calculate()">
+    </div>
+ 
+    <div class="slider-group">
+        <label>Organizational Rigidity (ORS) <span id="orsVal">38</span></label>
+        <input type="range" id="ors" min="27" max="52" value="38" oninput="calculate()">
+    </div>
+ 
+    <div class="output-group">
+        <h3>Predicted Freedom to Innovate (PFTI)</h3>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="pftiBar">112.5</div>
+        </div>
+    </div>
+    
+    <p class="insight">Formula: PFTI = 45 + 1.846(PSS) + 0.907(OSS) - 0.786(ORS)</p>
+</div>
+ 
+<script>
+    function calculate() {
+        // Get values
+        let pss = parseFloat(document.getElementById('pss').value);
+        let oss = parseFloat(document.getElementById('oss').value);
+        let ors = parseFloat(document.getElementById('ors').value);
+ 
+        // Update labels
+        document.getElementById('pssVal').innerText = pss;
+        document.getElementById('ossVal').innerText = oss;
+        document.getElementById('orsVal').innerText = ors;
+ 
+        // Calculate Formula
+        let pfti = 45 + (1.846 * pss) + (0.907 * oss) - (0.786 * ors);
+        pfti = pfti.toFixed(1);
+ 
+        // Update Progress Bar (Min roughly 65, Max roughly 175 based on your ranges)
+        let minScore = 65;
+        let maxScore = 175;
+        let percentage = ((pfti - minScore) / (maxScore - minScore)) * 100;
+        
+        // Cap percentage between 0 and 100 for the visual bar
+        percentage = Math.max(0, Math.min(100, percentage));
+ 
+        document.getElementById('pftiBar').style.width = percentage + '%';
+        document.getElementById('pftiBar').innerText = pfti;
+    }
+    
+    // Run once on load
+    calculate();
+</script>
+ 
+</body>
+</html>
+
+
+
+
+
+
